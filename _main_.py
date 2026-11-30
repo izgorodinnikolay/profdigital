@@ -226,7 +226,6 @@ if df[criteria_new_invoice & (df.inn.isin(['246110372691']))].shape[0] > 0:
     new_rows["partner_id"] = "cdef713e-b58a-11f1-8c44-00155d46fc0d"
     new_rows["contract_id"] = "f2ab0826-b58a-11f1-8c44-00155d46fc0d"
     df = pd.concat([df, new_rows], ignore_index=True)
-    criteria_new_invoice = (df.new_invoice_flag == 'Да') & (df.stop_flg.str.lower().fillna('') != 'на стопе')
 
 for row in df[criteria_new_invoice].to_dict(orient='records'):
     create_invoice_on_1c(

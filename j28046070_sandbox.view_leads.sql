@@ -5,6 +5,7 @@ select l.project, l.dateAdd, l.dateTimeAdd
 		  when l.inn = '8603207842'   then '7813189404'
 		  when l.inn = '246207417145' then '246205494401'
 		  when l.inn = '246404867344' then '246110372691'
+		  when l.inn in ('6685073880', '667016816391') then '6679177337'
 	      when length(l.inn) in (9, 11) then concat('0', l.inn) else l.inn end as inn
 	,case when l.inn='300032821' and l.city = '' then 'Алматы'
 	      when l.inn in ('300032821', '2310229806', '3900034752', '4205421649', '7727471830') then l.city

@@ -43,6 +43,7 @@ select i.invoice_id, i.invoice_number, i.invoice_dt
     ,case when p.partner_inn = '760212666248' then '761107378757'
 		  when p.partner_inn = '8603207842'   then '7813189404'
 		  when p.partner_inn = '246404867344' then '246110372691'
+		  when p.partner_inn in ('6685073880', '667016816391') then '6679177337'
           else p.partner_inn
     end as partner_inn
     ,p.partner_type
